@@ -1,0 +1,121 @@
+Algorithm DistinctSum(Set1, m, Set2, n)
+    Declare sum as Integer ← 0
+    Declare found as Boolean
+
+    // Step 1: Add unique elements of Set1
+    For i ← 1 to m do
+        found ← False
+        For j ← 1 to n do
+            If Set1[i] = Set2[j] then
+                found ← True
+            EndIf
+        EndFor
+        If found = False then
+            sum ← sum + Set1[i]
+        EndIf
+    EndFor
+
+    // Step 2: Add unique elements of Set2
+    For i ← 1 to n do
+        found ← False
+        For j ← 1 to m do
+            If Set2[i] = Set1[j] then
+                found ← True
+            EndIf
+        EndFor
+        If found = False then
+            sum ← sum + Set2[i]
+        EndIf
+    EndFor
+
+    Output "Sum of distinct elements = ", sum
+EndAlgorithm
+
+
+Procedure dot_product(v1, v2, size, ps)
+    ps ← 0
+    For i ← 1 to size do
+        ps ← ps + (v1[i] * v2[i])
+    EndFor
+EndProcedure
+
+
+Algorithm CheckOrthogonality
+    Input n   // number of vector pairs
+    For k ← 1 to n do
+        Input size
+        Declare v1[size], v2[size]
+
+        Output "Enter vector v1:"
+        For i ← 1 to size do
+            Input v1[i]
+        EndFor
+
+        Output "Enter vector v2:"
+        For i ← 1 to size do
+            Input v2[i]
+        EndFor
+
+        Call dot_product(v1, v2, size, ps)
+
+        If ps = 0 then
+            Output "Vectors ", k, " are orthogonal"
+        Else
+            Output "Vectors ", k, " are NOT orthogonal"
+        EndIf
+    EndFor
+EndAlgorithm
+
+
+Algorithm CheckOrthogonality
+    Input n   // number of vector pairs
+    For k ← 1 to n do
+        Input size
+        Declare v1[size], v2[size]
+
+        Output "Enter vector v1:"
+        For i ← 1 to size do
+            Input v1[i]
+        EndFor
+
+        Output "Enter vector v2:"
+        For i ← 1 to size do
+            Input v2[i]
+        EndFor
+
+        Call dot_product(v1, v2, size, ps)
+
+        If ps = 0 then
+            Output "Vectors ", k, " are orthogonal"
+        Else
+            Output "Vectors ", k, " are NOT orthogonal"
+        EndIf
+    EndFor
+EndAlgorithm
+
+
+Algorithm CheckOrthogonality_Function
+    Input n
+    For k ← 1 to n do
+        Input size
+        Declare v1[size], v2[size]
+
+        Output "Enter vector v1:"
+        For i ← 1 to size do
+            Input v1[i]
+        EndFor
+
+        Output "Enter vector v2:"
+        For i ← 1 to size do
+            Input v2[i]
+        EndFor
+
+        ps ← dot_product(v1, v2, size)
+
+        If ps = 0 then
+            Output "Vectors ", k, " are orthogonal"
+        Else
+            Output "Vectors ", k, " are NOT orthogonal"
+        EndIf
+    EndFor
+EndAlgorithm
